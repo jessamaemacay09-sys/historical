@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graphic Map – Province of Rizal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #1a0a00;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: 'Crimson Text', serif;
+  }
+
+  .poster {
+    width: 900px;
+    background: #fdf6e3;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  }
+
+  .poster::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(180,120,40,0.03) 40px, rgba(180,120,40,0.03) 41px),
+      repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(180,120,40,0.03) 40px, rgba(180,120,40,0.03) 41px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #7b1113 0%, #a5181b 40%, #c8241f 70%, #8b1a1a 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: stretch;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-flag {
+    width: 14px;
+    background: linear-gradient(to bottom, #0038a8 50%, #ce1126 50%);
+    flex-shrink: 0;
+  }
+
+  .header-content {
+    flex: 1;
+    padding: 28px 36px 24px;
+  }
+
+  .subject-tag {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: rgba(255,220,150,0.8);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .chapter-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    color: rgba(255,220,150,0.9);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 50px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    text-shadow: 2px 4px 12px rgba(0,0,0,0.4);
+    margin-bottom: 8px;
+  }
+
+  .main-title span { color: #ffd97d; }
+
+  .subtitle {
+    font-family: 'Crimson Text', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: rgba(255,220,180,0.85);
+  }
+
+  .header-emblem {
+    width: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.15);
+    border-left: 1px solid rgba(255,255,255,0.1);
+    flex-shrink: 0;
+  }
+
+  .emblem-text {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    color: rgba(255,220,150,0.7);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  .activity-band {
+    background: #ffd97d;
+    padding: 10px 36px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 3px solid #c8241f;
+  }
+
+  .activity-badge {
+    background: #c8241f;
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 5px 18px;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+  }
+
+  .activity-text {
+    font-family: 'Oswald', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: #7b1113;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .intro {
+    padding: 20px 36px 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid rgba(180,120,40,0.2);
+    position: relative;
+    z-index: 1;
+  }
+
+  .intro-line {
+    width: 4px;
+    height: 56px;
+    background: linear-gradient(to bottom, #c8241f, #ffd97d);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .intro-text {
+    font-family: 'Crimson Text', serif;
+    font-size: 18px;
+    color: #4a3020;
+    line-height: 1.6;
+  }
+
+  .intro-text strong { color: #7b1113; font-weight: 600; }
+
+  .sites-section {
+    padding: 20px 30px 22px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .section-header h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: #7b1113;
+    text-transform: uppercase;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, #c8241f, transparent);
+  }
+
+  .sites-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .site-card {
+    background: #fff;
+    border: 1px solid rgba(180,120,40,0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  }
+
+  .site-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent, #c8241f);
+  }
+
+  .card-icon-wrap {
+    padding: 14px 14px 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    position: relative;
+  }
+
+  .card-icon { font-size: 32px; line-height: 1; }
+
+  .card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.15);
+    line-height: 1;
+    position: absolute;
+    top: 8px;
+    right: 12px;
+  }
+
+  .card-body { padding: 12px 14px 14px; }
+
+  .card-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2a1a0a;
+    line-height: 1.3;
+    margin-bottom: 5px;
+  }
+
+  .card-location {
+    font-family: 'Crimson Text', serif;
+    font-size: 14px;
+    color: var(--accent, #c8241f);
+    font-style: italic;
+    margin-bottom: 7px;
+  }
+
+  .card-desc {
+    font-family: 'Crimson Text', serif;
+    font-size: 14px;
+    color: #5a4030;
+    line-height: 1.55;
+  }
+
+  .card-tag {
+    display: inline-block;
+    margin-top: 8px;
+    background: var(--accent, #c8241f);
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 2px;
+    opacity: 0.85;
+  }
+
+  .site-card.wide { grid-column: span 2; }
+
+  .map-section {
+    padding: 0 30px 18px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .map-container {
+    background: #e8f4f0;
+    border: 2px solid rgba(180,120,40,0.25);
+    border-radius: 6px;
+    overflow: hidden;
+    height: 200px;
+    position: relative;
+  }
+
+  .map-bg {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #d4e8c2, #b8d090 50%, #98b870);
+    position: relative;
+  }
+
+  .road {
+    position: absolute;
+    background: rgba(255,255,255,0.45);
+    border-radius: 2px;
+  }
+
+  .map-title-overlay {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    background: rgba(123,17,19,0.9);
+    color: #ffd97d;
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 2px;
+    z-index: 5;
+  }
+
+  .map-pin {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translate(-50%, -100%);
+    z-index: 4;
+  }
+
+  .pin-head {
+    width: 22px;
+    height: 22px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    font-size: 10px;
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+  }
+
+  .pin-head-inner { transform: rotate(45deg); }
+
+  .pin-label {
+    background: rgba(0,0,0,0.72);
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    margin-top: 3px;
+    white-space: nowrap;
+  }
+
+  .pin-dot {
+    width: 5px;
+    height: 5px;
+    background: rgba(0,0,0,0.4);
+    border-radius: 50%;
+    margin-top: 1px;
+  }
+
+  .map-compass {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 50px;
+    height: 50px;
+    z-index: 5;
+  }
+
+  .map-legend {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    background: rgba(255,255,255,0.88);
+    border: 1px solid rgba(180,120,40,0.3);
+    border-radius: 3px;
+    padding: 7px 12px;
+    z-index: 5;
+  }
+
+  .legend-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #7b1113;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .legend-text {
+    font-family: 'Crimson Text', serif;
+    font-size: 13px;
+    color: #4a3020;
+  }
+
+  .footer {
+    background: linear-gradient(135deg, #2a1a0a, #3d2510);
+    padding: 16px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-left {
+    font-family: 'Crimson Text', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: rgba(255,220,150,0.7);
+  }
+
+  .footer-center {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffd97d;
+    text-align: center;
+  }
+
+  .footer-right {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: rgba(255,220,150,0.5);
+    text-align: right;
+  }
+
+  .stars { color: #ffd97d; letter-spacing: 2px; font-size: 12px; }
+
+  .corner {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .corner-tl { top: 6px; left: 6px; }
+  .corner-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+  .corner-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+  .corner-br { bottom: 6px; right: 6px; transform: scale(-1); }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="corner corner-tl">
+    <svg viewBox="0 0 40 40" fill="none"><path d="M2 2L2 18M2 2L18 2" stroke="#c8241f" stroke-width="2" stroke-linecap="round"/><path d="M6 6L6 14M6 6L14 6" stroke="#ffd97d" stroke-width="1" stroke-linecap="round"/><circle cx="2" cy="2" r="2" fill="#ffd97d"/></svg>
+  </div>
+  <div class="corner corner-tr">
+    <svg viewBox="0 0 40 40" fill="none"><path d="M2 2L2 18M2 2L18 2" stroke="#c8241f" stroke-width="2" stroke-linecap="round"/><path d="M6 6L6 14M6 6L14 6" stroke="#ffd97d" stroke-width="1" stroke-linecap="round"/><circle cx="2" cy="2" r="2" fill="#ffd97d"/></svg>
+  </div>
+  <div class="corner corner-bl">
+    <svg viewBox="0 0 40 40" fill="none"><path d="M2 2L2 18M2 2L18 2" stroke="#c8241f" stroke-width="2" stroke-linecap="round"/><path d="M6 6L6 14M6 6L14 6" stroke="#ffd97d" stroke-width="1" stroke-linecap="round"/><circle cx="2" cy="2" r="2" fill="#ffd97d"/></svg>
+  </div>
+  <div class="corner corner-br">
+    <svg viewBox="0 0 40 40" fill="none"><path d="M2 2L2 18M2 2L18 2" stroke="#c8241f" stroke-width="2" stroke-linecap="round"/><path d="M6 6L6 14M6 6L14 6" stroke="#ffd97d" stroke-width="1" stroke-linecap="round"/><circle cx="2" cy="2" r="2" fill="#ffd97d"/></svg>
+  </div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-flag"></div>
+      <div class="header-content">
+        <div class="subject-tag">Filipino · Kasaysayan · Local History</div>
+        <div class="chapter-label">Chapter 10 — Clinical Evaluation and Promotion of Local and Oral History</div>
+        <div class="main-title">Historical Sites of<br><span>Province of Rizal</span></div>
+        <div class="subtitle">Museums, Shrines &amp; Cultural Heritage Landmarks</div>
+      </div>
+      <div class="header-emblem">
+        <svg width="70" height="70" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="16" fill="#ffd97d" opacity="0.9"/>
+          <circle cx="40" cy="40" r="10" fill="#f5a623"/>
+          <g stroke="#ffd97d" stroke-width="2" stroke-linecap="round" opacity="0.8">
+            <line x1="40" y1="8" x2="40" y2="18"/>
+            <line x1="40" y1="62" x2="40" y2="72"/>
+            <line x1="8" y1="40" x2="18" y2="40"/>
+            <line x1="62" y1="40" x2="72" y2="40"/>
+            <line x1="17" y1="17" x2="24" y2="24"/>
+            <line x1="56" y1="56" x2="63" y2="63"/>
+            <line x1="63" y1="17" x2="56" y2="24"/>
+            <line x1="24" y1="56" x2="17" y2="63"/>
+          </g>
+          <text x="40" y="11" text-anchor="middle" font-size="8" fill="#ffd97d">★</text>
+          <text x="11" y="52" text-anchor="middle" font-size="8" fill="#ffd97d">★</text>
+          <text x="69" y="52" text-anchor="middle" font-size="8" fill="#ffd97d">★</text>
+        </svg>
+        <div class="emblem-text">Rizal<br>Province</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY BAND -->
+  <div class="activity-band">
+    <div class="activity-badge">Activity 10</div>
+    <div class="activity-text">Graphic Map — Heritage Trail</div>
+    <div style="margin-left:auto;font-family:'Crimson Text',serif;font-style:italic;font-size:16px;color:#7b1113;">"Ang nakaraan ay gabay sa kinabukasan."</div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <div class="intro-line"></div>
+    <div class="intro-text">
+      The <strong>Province of Rizal</strong> is rich in historical and cultural heritage. This graphic map showcases significant museums and shrines that preserve the province's local oral history, art, and identity — from prehistoric rock carvings to sacred Marian shrines and WWII memorials.
+    </div>
+  </div>
+
+  <!-- SITES GRID -->
+  <div class="sites-section">
+    <div class="section-header">
+      <h2>Heritage Sites</h2>
+      <div class="section-line"></div>
+      <span style="font-family:'Oswald',sans-serif;font-size:13px;color:#a08060;letter-spacing:2px;">7 SITES MAPPED</span>
+    </div>
+
+    <div class="sites-grid">
+
+      <div class="site-card wide" style="--accent:#0038a8;">
+        <div class="card-num">1</div>
+        <div class="card-icon-wrap" style="background:linear-gradient(135deg,#0038a8,#1a5ab8);">
+          <div class="card-icon">🪨</div>
+          <div style="flex:1;">
+            <div class="card-name" style="color:#fff;font-size:17px;">National Museum — Rizal (Angono Petroglyphs)</div>
+            <div style="font-family:'Crimson Text',serif;font-size:14px;color:rgba(255,255,255,0.8);font-style:italic;">Oldest known artwork in the Philippines</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-location">📍 Angono, Rizal</div>
+          <div class="card-desc">Rock carvings dating back to ~3,000 BC, discovered in 1965 by National Artist Carlos "Botong" Francisco. Managed by the National Museum. Free admission with valid ID.</div>
+          <span class="card-tag" style="background:#0038a8;">Prehistoric Site · Free Entry</span>
+        </div>
+      </div>
+
+      <div class="site-card" style="--accent:#c8241f;">
+        <div class="card-num">2</div>
+        <div class="card-icon-wrap" style="background:linear-gradient(135deg,#c8241f,#e03030);">
+          <div class="card-icon">🎨</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Blanco Family Museum</div>
+          <div class="card-location">📍 Angono, Rizal</div>
+          <div class="card-desc">Artworks from all 9 Blanco family members. A celebration of Filipino rural life, faith, and artistic legacy passed through generations.</div>
+          <span class="card-tag">Art Museum · ₱150</span>
+        </div>
+      </div>
+
+      <div class="site-card" style="--accent:#2d6a4f;">
+        <div class="card-num">3</div>
+        <div class="card-icon-wrap" style="background:linear-gradient(135deg,#2d6a4f,#40916c);">
+          <div class="card-icon">🖼️</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Pintô Art Museum</div>
+          <div class="card-location">📍 Antipolo, Rizal</div>
+          <div class="card-desc">Premier contemporary art museum with 7 galleries and stunning garden spaces. A world-class cultural destination in Rizal.</div>
+          <span class="card-tag" style="background:#2d6a4f;">Art Museum · ₱300</span>
+        </div>
+      </div>
+
+      <div class="site-card" style="--accent:#6b3fa0;">
+        <div class="card-num">4</div>
+        <div class="card-icon-wrap" style="background:linear-gradient(135deg,#6b3fa0,#8b5cc0);">
+          <div class="card-icon">📜</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Morong Museum</div>
+          <div class="card-location">📍 Morong, Rizal</div>
+          <div class="card-desc">Chronicles Morong District history. Includes memorabilia of Pvt. Tomas Claudio — first Filipino KIA in World War I.</div>
+          <span class="card-tag" style="background:#6b3fa0;">History Museum · ₱50</span>
+        </div>
+      </div>
+
+      <div class="site-card" style="--accent:#c8821f;">
+        <div class="card-num">5</div>
+        <div class="card-icon-wrap" style="background:linear-gradient(135deg,#c8821f,#e09830);">
+          <div class="card-icon">⛪</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Antipolo Cathedral</div>
+          <div class="card-location">📍 Antipolo City, Rizal</div>
+          <div class="card-desc">National Shrine of Our Lady of Peace and Good Voyage. Founded 1591 by Jesuits. Declared a national shrine in 1954.</div>
+          <span class="card-tag" style="background:#c8821f;">National Shrine · Free</span>
+        </div>
+      </div>
+
+      <div class="site-card" style="--accent:#1a5276;">
+        <div class="card-num">6</div>
+        <div class="card-icon-wrap" style="background:linear-gradient(135deg,#1a5276,#2e86c1);">
+          <div class="card-icon">🗿</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Hunters ROTC Guerrillas Monument</div>
+          <div class="card-location">📍 Cainta, Rizal</div>
+          <div class="card-desc">A tribute to Filipino guerrilla soldiers who bravely fought against Japanese forces during World War II.</div>
+          <span class="card-tag" style="background:#1a5276;">WWII Memorial · Free</span>
+        </div>
+      </div>
+
+      <div class="site-card wide" style="--accent:#1b6b3a;">
+        <div class="card-num">7</div>
+        <div class="card-icon-wrap" style="background:linear-gradient(135deg,#1b6b3a,#27ae60);">
+          <div class="card-icon">🕊️</div>
+          <div style="flex:1;">
+            <div class="card-name" style="color:#fff;font-size:17px;">Regina RICA Shrine</div>
+            <div style="font-family:'Crimson Text',serif;font-size:14px;color:rgba(255,255,255,0.8);font-style:italic;">Retreat, Initiation, Community &amp; Apostolate</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-location">📍 Tanay, Rizal</div>
+          <div class="card-desc">A serene religious retreat featuring a towering Mama Mary statue and Stations of the Cross along a scenic hillside. Open Wednesday to Sunday. Free entrance, ₱20 parking.</div>
+          <span class="card-tag" style="background:#1b6b3a;">Shrine · Free Entrance</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAP SECTION -->
+  <div class="map-section">
+    <div class="section-header">
+      <h2>Location Map</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="map-container">
+      <div class="map-bg">
+        <div class="road" style="width:3px;height:100%;left:35%;top:0;"></div>
+        <div class="road" style="width:2px;height:70%;left:55%;top:0;opacity:0.3;"></div>
+        <div class="road" style="height:2px;width:100%;top:55%;opacity:0.3;"></div>
+        <div class="road" style="height:2px;width:60%;top:35%;left:20%;opacity:0.25;transform:rotate(-8deg);"></div>
+
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.18;" viewBox="0 0 840 200" preserveAspectRatio="none">
+          <path d="M200 30 Q280 10 380 20 Q500 15 580 40 Q680 50 750 80 Q780 110 760 150 Q720 180 650 190 Q550 205 430 195 Q320 205 240 190 Q160 175 140 135 Q120 95 150 55 Z" fill="none" stroke="#2d6a4f" stroke-width="3"/>
+        </svg>
+
+        <div class="map-title-overlay">Province of Rizal — Heritage Trail</div>
+
+        <div class="map-pin" style="left:55%;top:64%;"><div class="pin-head" style="background:#0038a8;"><span class="pin-head-inner">1</span></div><div class="pin-label">Angono Petroglyphs</div><div class="pin-dot"></div></div>
+        <div class="map-pin" style="left:48%;top:72%;"><div class="pin-head" style="background:#c8241f;"><span class="pin-head-inner">2</span></div><div class="pin-label">Blanco Museum</div><div class="pin-dot"></div></div>
+        <div class="map-pin" style="left:40%;top:38%;"><div class="pin-head" style="background:#2d6a4f;"><span class="pin-head-inner">3</span></div><div class="pin-label">Pintô Art Museum</div><div class="pin-dot"></div></div>
+        <div class="map-pin" style="left:76%;top:68%;"><div class="pin-head" style="background:#6b3fa0;"><span class="pin-head-inner">4</span></div><div class="pin-label">Morong Museum</div><div class="pin-dot"></div></div>
+        <div class="map-pin" style="left:42%;top:28%;"><div class="pin-head" style="background:#c8821f;"><span class="pin-head-inner">5</span></div><div class="pin-label">Antipolo Cathedral</div><div class="pin-dot"></div></div>
+        <div class="map-pin" style="left:22%;top:42%;"><div class="pin-head" style="background:#1a5276;"><span class="pin-head-inner">6</span></div><div class="pin-label">Hunters Monument</div><div class="pin-dot"></div></div>
+        <div class="map-pin" style="left:86%;top:55%;"><div class="pin-head" style="background:#1b6b3a;"><span class="pin-head-inner">7</span></div><div class="pin-label">Regina RICA</div><div class="pin-dot"></div></div>
+
+        <svg class="map-compass" viewBox="0 0 44 44" fill="none">
+          <circle cx="22" cy="22" r="20" fill="rgba(255,255,255,0.85)" stroke="#7b1113" stroke-width="1.5"/>
+          <path d="M22 6L25 22L22 20L19 22Z" fill="#c8241f"/>
+          <path d="M22 38L19 22L22 24L25 22Z" fill="#555"/>
+          <path d="M6 22L22 19L20 22L22 25Z" fill="#555"/>
+          <path d="M38 22L22 25L24 22L22 19Z" fill="#555"/>
+          <text x="22" y="9" text-anchor="middle" font-size="6" fill="#c8241f" font-family="Oswald,sans-serif" font-weight="700">N</text>
+          <circle cx="22" cy="22" r="2" fill="#333"/>
+        </svg>
+
+        <div class="map-legend">
+          <div class="legend-title">Legend</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#0038a8;"></div><div class="legend-text">Museum</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#c8241f;"></div><div class="legend-text">Art / Heritage</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#1b6b3a;"></div><div class="legend-text">Shrine</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#1a5276;"></div><div class="legend-text">Memorial</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">Chapter 10 · Local &amp; Oral History</div>
+    <div class="footer-center">
+      <div class="stars">★ ★ ★</div>
+      Province of Rizal
+      <div class="stars">★ ★ ★</div>
+    </div>
+    <div class="footer-right">Activity 10<br>Graphic Map</div>
+  </div>
+
+</div>
+</body>
+</html>
